@@ -1,0 +1,31 @@
+rules:
+  - id: outdated-dependency-packagejson
+    languages: [json]
+    message: "Dependency declared in package.json — verify versions are up-to-date and not vulnerable."
+    severity: INFO
+    metadata:
+      cvss: "AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+      priority: "P2"
+    patterns:
+      # Match dependencies entries in package.json
+      - pattern: |
+          "dependencies": {
+            $PK: "$VERSION",
+            ...
+          }
+      - pattern: |
+          "devDependencies": {
+            $PK: "$VERSION",
+            ...
+          }
+
+  - id: outdated-requirements
+    languages: [generic]
+    message: "Pinned Python dependency (requirements.txt) found — consider checking for known vulnerabilities or newer versions."
+    severity: INFO
+    metadata:
+      cvss: "AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+      priority: "P2"
+    patterns:
+      - pattern-regex: '^[A-Za-z0-9_\-\.]+==[0-9]+\.[0-9]+.*$'
+      - pattern-not-regex: '^[A-Za-z0-9_\-\.]+==[0-9]+\.[0-9]+.*#\s*noqa.*$'

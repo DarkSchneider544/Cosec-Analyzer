@@ -1,0 +1,24 @@
+rules:
+  - id: express-missing-auth-get
+    languages: [javascript, typescript]
+    message: "Express route without obvious authorization middleware detected. Consider adding authentication/authorization checks."
+    severity: WARNING
+    metadata:
+      cvss: "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+      priority: "P1"
+    patterns:
+      - pattern: app.get($PATH, $HANDLER)
+      - pattern-not: app.get($PATH, ensureAuth)
+      - pattern-not: app.get($PATH, authMiddleware)
+
+  - id: express-missing-auth-post
+    languages: [javascript, typescript]
+    message: "Express POST route without obvious authorization middleware detected. Consider adding authentication/authorization checks."
+    severity: WARNING
+    metadata:
+      cvss: "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+      priority: "P2"
+    patterns:
+      - pattern: app.post($PATH, $HANDLER)
+      - pattern-not: app.post($PATH, ensureAuth)
+      - pattern-not: app.post($PATH, authMiddleware)
